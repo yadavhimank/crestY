@@ -37,6 +37,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     "@type": "Article",
     headline: cs.headline,
     description: cs.description,
+    image: "https://mettle.co/opengraph-image",
+    datePublished: cs.year,
+    dateModified: cs.year,
+    author: { "@type": "Organization", name: "Mettle", url: "https://mettle.co" },
     publisher: { "@type": "Organization", name: "Mettle", url: "https://mettle.co" },
     url: `https://mettle.co/work/${cs.slug}`,
   };

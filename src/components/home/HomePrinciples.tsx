@@ -28,7 +28,7 @@ export function HomePrinciples() {
               <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)" }}>0{i + 1}</span>
               <Icon name={ic} size={22} />
             </div>
-            <h4 className="m-display" style={{ fontSize: 22, letterSpacing: "-0.015em", lineHeight: 1.15 }}>{t}</h4>
+            <h3 className="m-display" style={{ fontSize: 22, letterSpacing: "-0.015em", lineHeight: 1.15 }}>{t}</h3>
             <p style={{ marginTop: 12, fontSize: 14, color: "var(--m-ink-3)", lineHeight: 1.55 }}>{d}</p>
           </div>
         ))}
