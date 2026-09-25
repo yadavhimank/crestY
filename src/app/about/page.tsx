@@ -184,7 +184,7 @@ export default function AboutPage() {
             ["2023", "Founded · Gurugram", "clock"],
             ["4", "Industries shipped", "grid"],
             ["6", "Live operating systems", "database"],
-            ["3", "Continents · 7 TZs", "globe"],
+            ["1", "Studio · India", "globe"],
             ["4+3", "Operators + advisors", "team"],
           ] as [string, string, IconName][]
         ).map(([n, l, ic]) => (

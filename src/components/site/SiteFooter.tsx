@@ -72,7 +72,7 @@ export function SiteFooter() {
         <FooterCol label="Connect" items={[
           ["mail",  "team@mettle.co",            "contact"],
           ["clock", "Reply ≤ 1 business day",    null],
-          ["globe", "SG · IN · UK · CA",         null],
+          ["globe", "Gurugram · IN",              null],
         ]} />
       </div>
 

@@ -32,7 +32,7 @@ export default function TermsPage() {
         </p>
         <p style={{ marginTop: 16, fontSize: 16, color: "var(--m-ink-2)", lineHeight: 1.7 }}>
           These terms govern your use of the Mettle website (mettle.co) and any engagement of Mettle
-          Studio Pte. Ltd.&rsquo;s services. By using this site you accept these terms.
+          Studio Private Limited&rsquo;s services. By using this site you accept these terms.
         </p>
 
         <Section title="Website use">
@@ -49,8 +49,8 @@ export default function TermsPage() {
 
         <Section title="Intellectual property">
           <p>
-            All content, design, graphics and code on this site are the property of Mettle Studio Pte. Ltd.
-            or its licensors, protected by copyright and other intellectual property laws.
+            All content, design, graphics and code on this site are the property of Mettle Studio Private
+            Limited or its licensors, protected by copyright and other intellectual property laws.
           </p>
           <p>
             Work product delivered to clients under a signed Statement of Work is governed by the IP
@@ -78,9 +78,9 @@ export default function TermsPage() {
 
         <Section title="Governing law">
           <p>
-            These terms are governed by the laws of Singapore. Any dispute shall be subject to the
-            exclusive jurisdiction of the Singapore courts, unless both parties agree to alternative
-            dispute resolution.
+            These terms are governed by the laws of India. Any dispute shall be subject to the
+            exclusive jurisdiction of the courts of Gurugram, India, unless both parties agree to
+            alternative dispute resolution.
           </p>
         </Section>
 
