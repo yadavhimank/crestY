@@ -124,11 +124,8 @@ export default function AccessibilityPage() {
               </a>
             </p>
             <p>
-              If you are not satisfied with our response, you may contact the{" "}
-              <a href="https://www.meity.gov.in" style={{ color: "var(--m-accent)" }} target="_blank" rel="noopener noreferrer">
-                Data Protection Board of India
-              </a>{" "}
-              or the relevant supervisory authority in your jurisdiction.
+              If you are not satisfied with our response, you may contact the Data Protection Board of
+              India or the relevant supervisory authority in your jurisdiction.
             </p>
           </div>
         </section>

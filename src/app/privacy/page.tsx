@@ -31,8 +31,8 @@ export default function PrivacyPage() {
           Last updated: <span className="m-mono">May 2026</span>
         </p>
         <p style={{ marginTop: 16, fontSize: 16, color: "var(--m-ink-2)", lineHeight: 1.7 }}>
-          Mettle Studio Pte. Ltd. (&ldquo;Mettle&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is the data controller
-          for the personal information described in this policy. We are incorporated in India (CIN: [PENDING]).
+          Mettle Studio Private Limited (&ldquo;Mettle&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is the data controller
+          for the personal information described in this policy. We are incorporated in India.
         </p>
 
         <Section title="What we collect">
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
           purposes.</p>
           <p><strong>Processors we use:</strong> Resend (email delivery, US); Vercel (hosting, EU/US);
           Linear (project management, US). Each is bound by a Data Processing Agreement and provides
-          adequate safeguards under PDPA / GDPR.</p>
+          adequate safeguards under India&rsquo;s DPDP Act / GDPR.</p>
         </Section>
 
         <Section title="Legal basis (GDPR / UK GDPR)">
@@ -94,8 +94,8 @@ export default function PrivacyPage() {
 
         <Section title="Contact">
           <p>
-            Mettle Studio Pte. Ltd.<br />
-            [Address, Gurugram, India — PENDING]<br />
+            Mettle Studio Private Limited<br />
+            Gurugram, India<br />
             <a href="mailto:privacy@mettle.co" style={{ color: "var(--m-accent)" }}>privacy@mettle.co</a>
           </p>
         </Section>

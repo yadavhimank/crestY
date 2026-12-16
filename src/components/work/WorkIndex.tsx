@@ -140,6 +140,7 @@ function CaseCard({ c }: { c: WorkCase }) {
 export function WorkIndex() {
   return (
     <section className="sec">
+      <h2 className="sr-only">All case studies</h2>
       <div className="wrap grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {WORK_CASES.map((c) => <CaseCard key={c.id} c={c} />)}
       </div>

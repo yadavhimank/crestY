@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const META: [IconName, string, string][] = [
   ["mail",  "team@mettle.co",                                  "Direct line · partners only"],
   ["clock", "Reply within 1 business day · India time",    "Mon–Fri · 09:00–18:00 IST"],
-  ["globe", "Studio in Gurugram, India", "Async-friendly · we work with teams anywhere"],
+  ["globe", "Based in Gurugram, India",                     "Working with clients worldwide"],
 ];
 
 const REASSURANCE: [IconName, string, string][] = [
