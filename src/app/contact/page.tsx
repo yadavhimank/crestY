@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 
 const META: [IconName, string, string][] = [
   ["mail",  "team@mettle.co",                                  "Direct line · partners only"],
+  ["speak", "+91 78275 98051",                               "Call or WhatsApp · Mon–Fri · 09:00–18:00 IST"],
   ["clock", "Reply within 1 business day · India time",    "Mon–Fri · 09:00–18:00 IST"],
   ["globe", "Based in Gurugram, India",                     "Working with clients worldwide"],
 ];
@@ -59,7 +60,7 @@ export default function ContactPage() {
                 <div key={t} style={{ display: "flex", gap: 16, alignItems: "center" }}>
                   <Icon3D name={ic} size={14} />
                   <div>
-                    <div style={{ fontSize: 16, color: "var(--m-ink)" }}>{t}</div>
+                    <div style={{ fontSize: 16, color: "var(--m-ink)" }}>{t.startsWith("+91") ? <a href="tel:+917827598051" style={{ color: "inherit" }}>{t}</a> : t}</div>
                     <div className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", marginTop: 2, letterSpacing: "0.06em", textTransform: "uppercase" }}>{sub}</div>
                   </div>
                 </div>

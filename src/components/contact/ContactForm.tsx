@@ -33,8 +33,8 @@ export function ContactForm() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Submission failed.");
       setStatus("success");
-    } catch (err) {
-      setErrMsg(err instanceof Error ? err.message : "Something went wrong.");
+    } catch {
+      setErrMsg("We could not send that just now. Please call +91 78275 98051 or email team@mettle.co and we will pick it up straight away.");
       setStatus("error");
     }
   }
@@ -121,7 +121,7 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="m-mono" style={{ fontSize: 11, color: "var(--m-signal-stop)" }}>{errMsg}</p>
+        <p role="alert" style={{ fontSize: 14, lineHeight: 1.5, color: "var(--m-accent-deep)" }}>{errMsg}</p>
       )}
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12, gap: 16 }}>
