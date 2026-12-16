@@ -16,7 +16,7 @@ export default function GlobalError({
 
   return (
     <html lang="en" data-mettle-theme="light">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#FBFAF7", color: "#0B0D10" }}>
+      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#F4F1EA", color: "#111111" }}>
         <div style={{
           minHeight: "100vh",
           display: "flex",
@@ -47,8 +47,8 @@ export default function GlobalError({
               style={{
                 display: "inline-flex", alignItems: "center", gap: 10,
                 fontFamily: "system-ui, sans-serif", fontSize: 14, fontWeight: 500,
-                padding: "12px 22px", borderRadius: 999, border: "1px solid #0B0D10",
-                background: "#0B0D10", color: "#FBFAF7", cursor: "pointer",
+                padding: "12px 22px", borderRadius: 999, border: "1px solid #111111",
+                background: "#111111", color: "#F4F1EA", cursor: "pointer",
               }}
             >
               Try again
@@ -59,7 +59,7 @@ export default function GlobalError({
                 display: "inline-flex", alignItems: "center", gap: 10,
                 fontFamily: "system-ui, sans-serif", fontSize: 14, fontWeight: 500,
                 padding: "12px 22px", borderRadius: 999, border: "1px solid #E4DFD5",
-                background: "transparent", color: "#0B0D10", textDecoration: "none",
+                background: "transparent", color: "#111111", textDecoration: "none",
               }}
             >
               Back to home

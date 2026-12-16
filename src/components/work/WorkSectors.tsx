@@ -1,4 +1,4 @@
-import { Icon } from "@/components/icons";
+import { Icon3D } from "@/components/site/Icon3D";
 import type { IconName } from "@/components/icons";
 import { SectionHead } from "@/components/site/SectionHead";
 
@@ -26,7 +26,7 @@ export function WorkSectors() {
             borderBottom: "1px solid var(--m-line)",
             display: "flex", flexDirection: "column", gap: 12,
           }}>
-            <Icon name={ic} size={22} />
+            <Icon3D name={ic} size={15} />
             <div style={{ fontSize: 14, fontWeight: 500 }}>{n}</div>
           </div>
         ))}

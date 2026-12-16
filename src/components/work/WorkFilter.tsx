@@ -39,7 +39,7 @@ export function WorkFilter() {
           </button>
         ))}
       </div>
-      <span className="m-mono shrink-0 hidden sm:inline" style={{ fontSize: 11, color: "var(--m-ink-4)" }}>06 results · most recent</span>
+      <span className="m-mono shrink-0 hidden sm:inline" style={{ fontSize: 11, color: "var(--m-ink-4)" }}>10 results · most recent</span>
     </div>
   );
 }

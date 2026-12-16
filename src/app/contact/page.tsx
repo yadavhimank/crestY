@@ -3,6 +3,8 @@ import { SiteFrame } from "@/components/site/SiteFrame";
 import { SectionHead } from "@/components/site/SectionHead";
 import { HeroBackdrop } from "@/components/site/HeroBackdrop";
 import { Icon } from "@/components/icons";
+import { EnvelopeScene } from "@/components/site/StudioScenes";
+import { Icon3D } from "@/components/site/Icon3D";
 import type { IconName } from "@/components/icons";
 import { ContactForm } from "@/components/contact/ContactForm";
 
@@ -49,16 +51,13 @@ export default function ContactPage() {
               We don&apos;t start with proposals or pitches. We start with understanding
               your situation — then figure out together if and how we can help.
             </p>
-            <div style={{ marginTop: 48, display: "flex", flexDirection: "column", gap: 16 }}>
+            <div style={{ position: "relative", marginTop: 36, height: "clamp(190px, 24vw, 280px)", border: "1px solid var(--m-line)", borderRadius: 18, background: "var(--m-bg-raised)", overflow: "hidden" }}>
+              <EnvelopeScene />
+            </div>
+            <div style={{ marginTop: 32, display: "flex", flexDirection: "column", gap: 16 }}>
               {META.map(([ic, t, sub]) => (
                 <div key={t} style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                  <div style={{
-                    width: 44, height: 44, border: "1px solid var(--m-line)",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    color: "var(--m-ink-3)", background: "var(--m-bg-raised)",
-                  }}>
-                    <Icon name={ic} size={20} />
-                  </div>
+                  <Icon3D name={ic} size={14} />
                   <div>
                     <div style={{ fontSize: 16, color: "var(--m-ink)" }}>{t}</div>
                     <div className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", marginTop: 2, letterSpacing: "0.06em", textTransform: "uppercase" }}>{sub}</div>
@@ -101,7 +100,7 @@ export default function ContactPage() {
           {REASSURANCE.map(([ic, t, d]) => (
             <article key={t} style={{ border: "1px solid var(--m-line)", padding: 28, background: "var(--m-bg-raised)", display: "flex", flexDirection: "column", gap: 14, minHeight: 180 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <Icon name={ic} size={26} />
+                <Icon3D name={ic} size={18} accent />
                 <span style={{ color: "var(--m-accent)" }}><Icon name="check" size={18} /></span>
               </div>
               <h3 className="m-display" style={{ fontSize: 26, letterSpacing: "-0.02em" }}>{t}</h3>

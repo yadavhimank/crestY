@@ -10,10 +10,10 @@ import { WorkSectors } from "@/components/work/WorkSectors";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Six live operating systems shipped across renewable energy, e-commerce, pharma, B2B SaaS, healthcare and legal. Built to last, owned by the teams that run them.",
+    "Ten live operating systems shipped across renewable energy, e-commerce, pharma, sports, equipment rental and more. Built to last, owned by the teams that run them.",
   openGraph: {
     title: "Work · Mettle",
-    description: "Six live systems. Four industries. Systems we've shipped, not slides we've drawn.",
+    description: "Ten live systems. Systems we've shipped, not slides we've drawn.",
     url: "https://mettle.co/work",
   },
   twitter: { title: "Work · Mettle" },

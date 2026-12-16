@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Icon } from "@/components/icons";
 import type { IconName } from "@/components/icons";
 import { HeroBackdrop } from "@/components/site/HeroBackdrop";
+import { Spatial } from "@/components/site/Spatial";
+import { HeroGlobe } from "@/components/site/HeroGlobe";
+import { TiltCard } from "@/components/site/TiltCard";
 
 const PARTNERS: [string, IconName][] = [
   ["K2 CRM",      "compass"],
@@ -14,127 +17,76 @@ const PARTNERS: [string, IconName][] = [
 
 export function HomeHero() {
   return (
-    <section className="px-5 py-12 md:px-8 md:py-16 lg:px-14 lg:py-20" style={{ position: "relative" }}>
-      <HeroBackdrop />
-
-      <div className="relative grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-16 items-center">
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 28 }}>
-            <span style={{ width: 8, height: 8, borderRadius: 999, background: "var(--m-accent)" }} className="m-flow-pulse" />
-            <span className="m-eyebrow">Systems consulting · Est. 2023</span>
-          </div>
-
-          <h1 className="m-display text-[44px] sm:text-[64px] md:text-[88px] lg:text-[108px] xl:text-[124px]" style={{ lineHeight: 0.86, letterSpacing: "-0.045em", marginBottom: 28 }}>
-            We design<br />
-            and automate<br />
-            <em style={{ fontStyle: "italic", color: "var(--m-accent)" }}>how</em> your<br />
-            business <em style={{ fontStyle: "italic" }}>runs.</em>
+    <Spatial>
+      <section className="relative" style={{ marginTop: -76 }}>
+        <HeroBackdrop />
+        <div className="wrap" style={{ position: "relative", paddingTop: 76 + 44, paddingBottom: 40 }}>
+          <h1 className="m-display hero-title text-[44px] sm:text-[64px] md:text-[72px] xl:text-[88px]" style={{ lineHeight: 0.96, maxWidth: 1180, margin: "0 auto", textAlign: "center" }}>
+            We design and automate <br className="hidden md:block" /><em>how</em> your business runs.
           </h1>
 
-          <p className="text-[15px] lg:text-[19px]" style={{ color: "var(--m-ink-2)", maxWidth: 480, lineHeight: 1.55, marginBottom: 32 }}>
-            From messy workflows to fully automated systems — we help businesses
-            run faster, cleaner, and more efficiently. Three disciplines, one operating method.
-          </p>
+          <HeroStage />
 
-          <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-            <Link href="/contact" className="m-btn m-btn-primary">
-              Start a conversation <Icon name="arrowUpRight" size={14} />
-            </Link>
-            <Link href="/work" className="m-btn m-btn-ghost">See our work</Link>
-            <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", letterSpacing: "0.08em", marginLeft: 8 }}>
-              · 6 systems shipped · 4 industries
-            </span>
+          <div style={{ textAlign: "center", maxWidth: 640, margin: "28px auto 0" }}>
+            <p className="text-[17px] lg:text-[19px]" style={{ color: "var(--m-ink-2)", lineHeight: 1.5, margin: "0 0 22px" }}>
+              From messy workflows to systems that run themselves. Three disciplines, one method.
+            </p>
+            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+              <Link href="/contact" className="m-btn m-btn-primary">
+                Start a conversation <Icon name="arrowUpRight" size={14} />
+              </Link>
+              <Link href="/work" className="m-btn m-btn-ghost" style={{ borderRadius: 999 }}>See our work</Link>
+            </div>
+            <p style={{ marginTop: 14, fontSize: 14, color: "var(--m-ink-3)" }}>Since 2023 · 10 systems shipped</p>
+          </div>
+
+          <div style={{ marginTop: 40, display: "flex", alignItems: "center", justifyContent: "center", gap: "12px 32px", flexWrap: "wrap" }}>
+            <span style={{ fontSize: 14, color: "var(--m-ink-3)" }}>Operating partners</span>
+            {PARTNERS.map(([n, ic]) => (
+              <div key={n} style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--m-ink-2)" }}>
+                <Icon name={ic} size={16} />
+                <span style={{ fontSize: 17, fontWeight: 550, letterSpacing: "-0.01em" }}>{n}</span>
+              </div>
+            ))}
           </div>
         </div>
-
-        <div className="hidden md:block"><HeroSchematic /></div>
-      </div>
-
-      <div style={{ marginTop: 72, paddingTop: 28, borderTop: "1px solid var(--m-line)", display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap" }}>
-        <span className="m-eyebrow" style={{ color: "var(--m-ink-4)" }}>Operating partners</span>
-        {PARTNERS.map(([n, ic]) => (
-          <div key={n} style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--m-ink-3)" }}>
-            <Icon name={ic} size={16} />
-            <span className="m-display" style={{ fontSize: 18, letterSpacing: "-0.01em" }}>{n}</span>
-          </div>
-        ))}
-      </div>
-    </section>
+      </section>
+    </Spatial>
   );
 }
 
-function HeroSchematic() {
+/* Centre: a live globe. Glass cards orbit it at their own depth and lean toward the pointer. */
+const CARDS: { k: string; v: string; u: string; pos: React.CSSProperties; rest: string; depth: number; ember?: boolean; hide?: boolean; delay: string }[] = [
+  { k: "Before", v: "17", u: "handoffs, 4 systems", pos: { left: "5%", top: "16%" }, rest: "rotateY(18deg) rotateZ(-4deg)", depth: 18, delay: "0s" },
+  { k: "After", v: "+312%", u: "efficiency", pos: { right: "5%", top: "8%" }, rest: "rotateY(-18deg) rotateZ(3deg)", depth: 26, ember: true, delay: "-2s" },
+  { k: "K2 Renewals", v: "70", u: "hrs a month saved", pos: { left: "17%", bottom: "6%" }, rest: "rotateY(14deg) rotateZ(3deg)", depth: 22, hide: true, delay: "-4s" },
+  { k: "Barnshenn", v: "3.2×", u: "throughput", pos: { right: "16%", bottom: "10%" }, rest: "rotateY(-14deg) rotateZ(-3deg)", depth: 30, hide: true, delay: "-1s" },
+];
+
+function HeroStage() {
   return (
-    <div style={{
-      aspectRatio: "5 / 6",
-      maxHeight: 600,
-      border: "1px solid var(--m-line)",
-      background: "var(--m-bg-raised)",
-      position: "relative",
-      overflow: "hidden",
-    }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 18px", borderBottom: "1px solid var(--m-line)" }}>
-        <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)", letterSpacing: "0.08em" }}>OPERATIONAL MAP · v3.2</span>
-        <div style={{ display: "flex", gap: 6 }}>
-          <span style={{ width: 6, height: 6, borderRadius: 999, background: "var(--m-ink-5)" }} />
-          <span style={{ width: 6, height: 6, borderRadius: 999, background: "var(--m-ink-5)" }} />
-          <span style={{ width: 6, height: 6, borderRadius: 999, background: "var(--m-accent)" }} className="m-flow-pulse" />
-        </div>
+    <div className="stage">
+      <div className="spatial-plane" style={{ ["--depth" as string]: 4, position: "absolute", left: "50%", top: 0, width: "min(660px, 94%)", transform: "translateX(-50%)" }}>
+        <HeroGlobe />
       </div>
 
-      <div style={{ padding: 24, position: "relative", flex: 1, height: "calc(100% - 41px)" }}>
-        <div className="m-grid-bg-fine" style={{ position: "absolute", inset: 0, opacity: 0.5 }} />
-
-        <svg viewBox="0 0 480 600" style={{ width: "100%", height: "100%", position: "relative", zIndex: 1 }}>
-          <text x="14" y="26" fontFamily="var(--m-mono)" fontSize="10" fill="currentColor" opacity="0.45">A · BEFORE</text>
-          <text x="14" y="318" fontFamily="var(--m-mono)" fontSize="10" fill="currentColor" opacity="0.45">B · AFTER</text>
-
-          <g stroke="currentColor" strokeWidth="1" fill="none" opacity="0.55">
-            <path d="M40 80 C 80 60, 120 130, 180 100 S 280 60, 340 110 S 420 80, 440 130" />
-            <path d="M40 140 C 100 200, 160 110, 220 170 S 320 220, 380 160 S 430 200, 440 180" />
-            <path d="M60 220 C 110 180, 180 240, 240 220 S 300 180, 360 240 S 420 230, 430 250" />
-            <path d="M40 100 C 80 200, 200 50, 260 200 S 380 100, 440 220" />
-          </g>
-          {([
-            [40,80],[180,100],[340,110],[440,130],
-            [40,140],[220,170],[380,160],[440,180],
-            [60,220],[240,220],[360,240],[430,250],
-            [120,60],[280,50],[160,200],[300,260],
-          ] as [number,number][]).map(([x,y],i) => (
-            <circle key={i} cx={x} cy={y} r="3" stroke="currentColor" strokeWidth="1" fill="var(--m-bg-raised)" />
-          ))}
-
-          <line x1="20" y1="290" x2="460" y2="290" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" opacity="0.3" />
-
-          <g stroke="var(--m-accent)" strokeWidth="1.25" fill="none">
-            <path d="M40 360 H 130 V 420 H 220 V 360 H 320 V 480 H 440" />
-            <path d="M40 420 H 90 V 480 H 180 V 420 H 280 V 540 H 440" className="m-flow-line" />
-          </g>
-          {([
-            [40,360],[130,360],[220,360],[320,360],
-            [130,420],[220,420],[280,420],[440,420],
-            [180,480],[320,480],[440,480],
-            [90,420],[280,540],[440,540],
-          ] as [number,number][]).map(([x,y],i) => (
-            <rect key={i} x={x-4} y={y-4} width="8" height="8" stroke="var(--m-accent)" fill="var(--m-bg-raised)" strokeWidth="1.25" />
-          ))}
-          <circle cx="440" cy="480" r="8" fill="none" stroke="var(--m-accent)" opacity="0.4" className="m-flow-pulse" />
-          <circle cx="440" cy="480" r="3" fill="var(--m-accent)" />
-
-          <text x="14" y="180" fontFamily="var(--m-mono)" fontSize="9" fill="currentColor" opacity="0.4">17 handoffs · 4 systems</text>
-          <text x="14" y="572" fontFamily="var(--m-mono)" fontSize="9" fill="var(--m-accent)">5 handoffs · 1 system</text>
-        </svg>
-
-        <div style={{
-          position: "absolute", bottom: 18, right: 18,
-          padding: "8px 12px",
-          background: "var(--m-bg)",
-          border: "1px solid var(--m-line)",
-        }}>
-          <div className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)", letterSpacing: "0.06em" }}>EFFICIENCY</div>
-          <div className="m-mono" style={{ fontSize: 14, fontWeight: 500 }}>+ 312<span style={{ color: "var(--m-accent)" }}>%</span></div>
+      {CARDS.map((c) => (
+        <div key={c.k} className={`spatial-plane ${c.hide ? "hide-sm" : ""} ${c.ember ? "after-card" : ""}`} style={{ ["--depth" as string]: c.depth, position: "absolute", ...c.pos }}>
+          <TiltCard rest={c.rest} className={`glass stage-card ${c.ember ? "ember" : ""}`} style={{ position: "relative", animationDelay: c.delay }}>
+            <div className="k">{c.k}</div>
+            <div className="v">{c.v}<small>{c.u}</small></div>
+          </TiltCard>
         </div>
-      </div>
+      ))}
+
+      <svg className="badge-spin hide-sm" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true" style={{ position: "absolute", left: "50%", marginLeft: 230, top: 24 }}>
+        <defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs>
+        <circle cx="60" cy="60" r="58" fill="var(--m-ink)" />
+        <text fontFamily="var(--m-sans)" fontSize="11" fontWeight="600" fill="var(--m-bg)" letterSpacing="2.4">
+          <textPath href="#ring">EXECUTION IS THE STRATEGY — WE BUILD — </textPath>
+        </text>
+        <path d="M60 46 L63 57 L74 60 L63 63 L60 74 L57 63 L46 60 L57 57 Z" fill="var(--m-accent)" />
+      </svg>
     </div>
   );
 }

@@ -44,133 +44,86 @@ export function SiteNav() {
 
   return (
     <>
-      <nav style={{
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-        padding: "18px 40px",
-        gap: 24,
-        borderBottom: "1px solid var(--m-line)",
-        background: "color-mix(in oklab, var(--m-bg), transparent 6%)",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
-        position: "sticky", top: 0, zIndex: 10,
-      }}>
-        <Link
-          href="/"
-          style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none", color: "var(--m-ink)", whiteSpace: "nowrap", flexShrink: 0 }}
+      <div style={{ position: "sticky", top: 12, zIndex: 40, padding: "12px 12px 0" }}>
+        <nav
+          aria-label="Primary"
+          className="glass"
+          style={{
+            display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24,
+            padding: "8px 8px 8px 20px", maxWidth: 1280, margin: "0 auto", borderRadius: 999,
+          }}
         >
-          <Icon name="mark" size={22} />
-          <span className="m-mono" style={{ fontSize: 13, letterSpacing: "0.02em", fontWeight: 500 }}>Mettle</span>
-          <span className="m-mono hidden lg:inline" style={{ fontSize: 10, color: "var(--m-ink-4)", letterSpacing: "0.08em", marginLeft: 4 }}>
-            / SYSTEMS · SOFTWARE · AUTOMATION
-          </span>
-        </Link>
-
-        {/* Nav links — tablet (md) and above */}
-        <ul className="hidden md:flex" style={{ gap: 28, listStyle: "none", padding: 0, margin: 0, flexShrink: 0 }}>
-          {SITE_PAGES.map((p) => (
-            <li key={p.id} style={{ whiteSpace: "nowrap" }}>
-              <Link
-                href={p.href}
-                style={{
-                  fontSize: 14, fontWeight: 500, textDecoration: "none",
-                  color: p.id === active ? "var(--m-ink)" : "var(--m-ink-3)",
-                  paddingBottom: 4,
-                  borderBottom: p.id === active ? "1px solid var(--m-ink)" : "1px solid transparent",
-                  transition: "color 140ms var(--ease-out-fine)",
-                }}
-              >
-                {p.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* CTA — tablet (md) and above; wrapper avoids specificity fight with m-btn */}
-        <div className="hidden md:block" style={{ flexShrink: 0 }}>
-          <Link
-            href="/contact"
-            className="m-btn m-btn-primary"
-            style={{ padding: "10px 18px", fontSize: 13 }}
-          >
-            Start a conversation <Icon name="arrowUpRight" size={13} />
+          <Link href="/" aria-label="Mettle home" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none", color: "var(--m-ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
+            <Icon name="mark" size={22} />
+            <span style={{ fontSize: 17, fontWeight: 650, letterSpacing: "-0.02em" }}>Mettle</span>
           </Link>
-        </div>
 
-        {/* Hamburger — mobile only (below md) */}
-        <button
-          className="flex md:hidden"
-          onClick={() => setDrawerOpen(true)}
-          aria-label="Open navigation"
-          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--m-ink)", padding: 4, flexShrink: 0 }}
-        >
-          <Icon name="menu" size={24} />
-        </button>
-      </nav>
+          <ul className="hidden md:flex" style={{ gap: 4, listStyle: "none", padding: 0, margin: 0 }}>
+            {SITE_PAGES.map((p) => (
+              <li key={p.id}>
+                <Link
+                  href={p.href}
+                  aria-current={p.id === active ? "page" : undefined}
+                  className="nav-link"
+                >
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-      {/* Mobile drawer — full-screen, slides in from right */}
+          <div className="hidden md:block" style={{ flexShrink: 0 }}>
+            <Link href="/contact" className="m-btn m-btn-primary">
+              Start a conversation <Icon name="arrowUpRight" size={14} />
+            </Link>
+          </div>
+
+          <div className="md:hidden"><button
+            className="m-btn m-btn-ghost"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open navigation"
+            aria-expanded={drawerOpen}
+            style={{ padding: 0, width: 44, borderRadius: 999 }}
+          >
+            <Icon name="menu" size={22} />
+          </button></div>
+        </nav>
+      </div>
+
       <div
-        aria-modal={drawerOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation"
         aria-hidden={!drawerOpen}
+        inert={!drawerOpen}
         style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 50,
-          background: "var(--m-bg)",
-          display: "flex",
-          flexDirection: "column",
+          position: "fixed", inset: 0, zIndex: 50, background: "var(--m-bg)",
+          display: "flex", flexDirection: "column",
           transform: drawerOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          transition: "transform 280ms var(--ease-out-fine), visibility 0s linear " + (drawerOpen ? "0s" : "280ms"),
+          visibility: drawerOpen ? "visible" : "hidden",
           overflowY: "auto",
         }}
       >
-        {/* Close button */}
-        <button
-          onClick={close}
-          aria-label="Close navigation"
-          style={{
-            position: "absolute", top: 18, right: 40,
-            background: "none", border: "none", cursor: "pointer",
-            color: "var(--m-ink)", padding: 4,
-          }}
-        >
-          <Icon name="cross" size={22} />
+        <button onClick={close} aria-label="Close navigation" className="m-btn m-btn-ghost"
+          style={{ position: "absolute", top: 16, right: 16, padding: 0, width: 44 }}>
+          <Icon name="cross" size={20} />
         </button>
-
-        {/* Nav links */}
-        <ul style={{
-          listStyle: "none", margin: 0,
-          padding: "80px 40px 0",
-          display: "flex", flexDirection: "column", gap: 32,
-          flex: 1,
-        }}>
+        <ul style={{ listStyle: "none", margin: 0, padding: "96px 24px 0", display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
           {SITE_PAGES.map((p) => (
             <li key={p.id}>
-              <Link
-                href={p.href}
-                onClick={close}
+              <Link href={p.href} onClick={close} aria-current={p.id === active ? "page" : undefined}
                 className="m-display"
-                style={{
-                  fontSize: 32,
-                  textDecoration: "none",
-                  color: p.id === active ? "var(--m-ink)" : "var(--m-ink-3)",
-                  display: "block",
-                }}
-              >
+                style={{ fontSize: 36, textDecoration: "none", display: "block", padding: "10px 0",
+                  color: p.id === active ? "var(--m-ink)" : "var(--m-ink-3)" }}>
                 {p.label}
               </Link>
             </li>
           ))}
         </ul>
-
-        {/* CTA */}
-        <div style={{ padding: "40px" }}>
-          <Link
-            href="/contact"
-            className="m-btn m-btn-primary"
-            onClick={close}
-            style={{ width: "100%", justifyContent: "center" }}
-          >
-            Start a conversation <Icon name="arrowUpRight" size={13} />
+        <div style={{ padding: 24 }}>
+          <Link href="/contact" className="m-btn m-btn-primary" onClick={close} style={{ width: "100%" }}>
+            Start a conversation <Icon name="arrowUpRight" size={14} />
           </Link>
         </div>
       </div>

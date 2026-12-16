@@ -4,21 +4,11 @@ import { SiteFooter } from "./SiteFooter";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
-    <div
-      data-site-scroll
-      className="mettle"
-      style={{
-        width: "100%",
-        height: "100%",
-        overflow: "auto",
-        background: "var(--m-bg)",
-      }}
-    >
-      <div>
-        <SiteNav />
-        <main>{children}</main>
-        <SiteFooter />
-      </div>
+    <div className="mettle" style={{ background: "var(--m-bg)", minHeight: "100dvh" }}>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <SiteNav />
+      <main id="main">{children}</main>
+      <SiteFooter />
     </div>
   );
 }

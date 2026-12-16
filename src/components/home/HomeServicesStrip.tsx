@@ -1,68 +1,35 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import type { IconName } from "@/components/icons";
 import { SectionHead } from "@/components/site/SectionHead";
+import { TiltCard } from "@/components/site/TiltCard";
+import { ServiceArtCard } from "@/components/site/ServiceArt";
 
-interface Service {
-  n: string;
-  ic: IconName;
-  t: string;
-  d: string;
-  tags: string[];
-}
+/* Each tile carries a small interactive 3D scene for what the discipline produces. */
 
-const SERVICES: Service[] = [
-  { n: "01", ic: "compass",  t: "System Design & Setup",   d: "Map messy operations and design a cleaner way to run.", tags: ["Workflow", "Audit", "Logic"] },
-  { n: "02", ic: "brackets", t: "Custom Software & Tools", d: "Build internal tools that match how your business works.", tags: ["CRM", "Dashboards", "Tools"] },
-  { n: "03", ic: "orbit",    t: "Automation & AI",         d: "Automate repetitive work and customer communication.", tags: ["Agents", "Pipelines", "Bots"] },
+const SERVICES = [
+  { art: <ServiceArtCard kind="map" />, t: "System design and setup", d: "We map how work really moves, then draw a cleaner route.", tags: "Workflow audit" },
+  { art: <ServiceArtCard kind="tool" />, t: "Custom software and tools", d: "Internal tools shaped to how your team already works.", tags: "CRM, dashboards" },
+  { art: <ServiceArtCard kind="agent" />, t: "Automation and AI", d: "Repetitive work and customer replies handled for you.", tags: "Agents, pipelines" },
 ];
 
 export function HomeServicesStrip() {
   return (
-    <section style={{ background: "var(--m-bg-raised)", borderTop: "1px solid var(--m-line)", padding: "56px 0 64px" }}>
+    <section className="sec sec--raised">
       <SectionHead
-        kicker="Three problems · Three disciplines"
-        title={<>One operating <em style={{ fontStyle: "italic" }}>method.</em></>}
-        lead="Operating problems rarely respect org charts. Each discipline can be hired alone, but they were designed to work together."
-        action={
-          <Link href="/services" className="m-btn m-btn-bare">
-            All services <Icon name="arrowRight" size={13} />
-          </Link>
-        }
+        title={<>One operating <em>method.</em></>}
+        lead="Three disciplines. Hire one alone, or all three working as one."
+        action={<Link href="/services" className="link-arrow">All services <Icon name="arrowRight" size={14} /></Link>}
       />
-
-      <div className="mx-5 md:mx-8 lg:mx-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" style={{
-        borderTop: "1px solid var(--m-line)", borderLeft: "1px solid var(--m-line)",
-      }}>
-        {SERVICES.map((s, i) => (
-          <Link
-            key={s.n}
-            href="/services"
-            style={{
-              padding: "32px 28px",
-              borderRight: "1px solid var(--m-line)",
-              borderBottom: "1px solid var(--m-line)",
-              display: "flex", flexDirection: "column", gap: 16,
-              cursor: "pointer",
-              transition: "background 140ms var(--ease-out-fine)",
-              textDecoration: "none", color: "inherit",
-            }}
-            className="hover:bg-m-bg"
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)" }}>{s.n} / 03</span>
-              <Icon name={s.ic} size={28} />
-            </div>
-            <h3 className="m-display text-xl md:text-2xl lg:text-3xl" style={{ letterSpacing: "-0.02em", lineHeight: 1.05 }}>{s.t}</h3>
-            <p style={{ fontSize: 14, color: "var(--m-ink-2)", lineHeight: 1.55, maxWidth: 320 }}>{s.d}</p>
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
-              {s.tags.map((t) => <span key={t} className="m-tag">{t}</span>)}
-            </div>
-            <div style={{ marginTop: "auto", paddingTop: 18, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-3)" }}>Read service</span>
-              <Icon name="arrowUpRight" size={14} />
-            </div>
-          </Link>
+      <div className="wrap grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {SERVICES.map((s) => (
+          <TiltCard key={s.t} rest="perspective(900px)" style={{ height: "100%" }}>
+            <Link href="/services" className="m-card" data-hover style={{ display: "flex", flexDirection: "column", gap: 16, textDecoration: "none", color: "inherit", background: "var(--m-bg)", height: "100%" }}>
+              {s.art}
+              <h3 className="h-card">{s.t}</h3>
+              <p className="copy" style={{ maxWidth: "34ch" }}>{s.d}</p>
+              <p className="muted-line" style={{ marginTop: "auto" }}>{s.tags}</p>
+            </Link>
+          </TiltCard>
         ))}
       </div>
     </section>
