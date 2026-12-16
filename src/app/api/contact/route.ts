@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (err: unknown) {
+    console.error("contact form: sheet write failed", (err as Error).message);
     const status = (err as { status?: number }).status;
     if (status === 403) {
       return NextResponse.json({ error: "Sheet permission denied — share the sheet with the service account." }, { status: 500 });

@@ -4,7 +4,7 @@ import { Icon } from "@/components/icons";
 const COLS: { label: string; items: [string, string | null][] }[] = [
   { label: "Services", items: [["System Design", "/services"], ["Custom Software", "/services"], ["Automation & AI", "/services"]] },
   { label: "Studio",   items: [["About", "/about"], ["Work", "/work"], ["How we work", "/how-we-work"]] },
-  { label: "Connect",  items: [["team@mettle.co", "/contact"], ["Reply ≤ 1 business day", null], ["Gurugram, India", null]] },
+  { label: "Connect",  items: [["team@mettle.co", "/contact"], ["+91 78275 98051", "tel:+917827598051"], ["Reply ≤ 1 business day", null], ["Gurugram, India", null]] },
 ];
 
 export function SiteFooter() {
