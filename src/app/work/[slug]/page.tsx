@@ -3,15 +3,15 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { CTAStrip } from "@/components/site/CTAStrip";
-import { HeroBackdrop } from "@/components/site/HeroBackdrop";
+import { CaseVisual } from "@/components/site/CaseVisual";
 import { CASES, getCaseBySlug } from "./data";
 
 export function generateStaticParams() {
   return CASES.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const cs = getCaseBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const cs = getCaseBySlug((await params).slug);
   if (!cs) return {};
   return {
     title: cs.client,
@@ -26,8 +26,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function CaseStudyPage({ params }: { params: { slug: string } }) {
-  const cs = getCaseBySlug(params.slug);
+export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const cs = getCaseBySlug((await params).slug);
   if (!cs) notFound();
 
   const caseSchema = {
@@ -50,120 +50,56 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseSchema) }}
       />
 
-      {/* Header */}
-      <section className="px-5 py-12 md:px-8 md:py-16 lg:px-14 lg:pt-21 lg:pb-16" style={{ position: "relative" }}>
-        <HeroBackdrop />
-        <div style={{ position: "relative" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
-            <Link
-              href="/work"
-              style={{ fontSize: 13, color: "var(--m-ink-4)", textDecoration: "none" }}
-            >
-              ← Work
-            </Link>
-            <span style={{ width: 1, height: 14, background: "var(--m-line-2)" }} />
-            <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-              {cs.sector}
-            </span>
+      <section className="wrap" style={{ paddingTop: 130, paddingBottom: 40 }}>
+        <Link href="/work" className="link-arrow" style={{ marginBottom: 24, display: "inline-flex" }}>&larr; All work</Link>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
+          <div>
+            <p className="muted-line">{cs.sector} · {cs.client} · {cs.year}</p>
+            <h1 className="m-display text-[38px] sm:text-[52px] lg:text-[68px]" style={{ lineHeight: 1, marginTop: 14 }}>{cs.headline}</h1>
+            <p className="lead" style={{ marginTop: 20, maxWidth: "46ch" }}>{cs.subheadline}</p>
           </div>
-          <h1 className="m-display text-[36px] sm:text-[52px] md:text-[64px] lg:text-[80px]" style={{ letterSpacing: "-0.04em", lineHeight: 0.92, maxWidth: 960 }}>
-            {cs.headline}
-          </h1>
-          <p className="text-[15px] lg:text-[20px]" style={{ marginTop: 24, color: "var(--m-ink-2)", lineHeight: 1.5, maxWidth: 640 }}>
-            {cs.subheadline}
-          </p>
-          <div style={{ marginTop: 32, display: "flex", gap: 32 }}>
-            <div>
-              <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Client</span>
-              <div style={{ marginTop: 4, fontSize: 15, fontWeight: 500 }}>{cs.client}</div>
-            </div>
-            <div>
-              <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Duration</span>
-              <div style={{ marginTop: 4, fontSize: 15, fontWeight: 500 }}>{cs.duration}</div>
-            </div>
-            <div>
-              <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Year</span>
-              <div style={{ marginTop: 4, fontSize: 15, fontWeight: 500 }}>{cs.year}</div>
-            </div>
+          <div className="glass" style={{ borderRadius: 24, padding: 20, height: 340, overflow: "hidden" }}>
+            <CaseVisual slug={cs.slug} />
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section style={{ borderTop: "1px solid var(--m-line-strong)", borderBottom: "1px solid var(--m-line)", background: "var(--m-bg-raised)" }}>
-        <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(180px, 1fr))` }}>
-          {cs.stats.map((s, i) => (
-            <div
-              key={s.label}
-              style={{
-                padding: "32px 40px",
-                borderRight: i < cs.stats.length - 1 ? "1px solid var(--m-line)" : "none",
-              }}
-            >
-              <div className="m-display" style={{ fontSize: 56, letterSpacing: "-0.04em", lineHeight: 1, color: "var(--m-accent)" }}>
-                {s.value}
-              </div>
-              <div className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", marginTop: 8, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-                {s.label}
-              </div>
+      <section className="wrap" style={{ paddingBottom: 56 }}>
+        <div style={{ background: "var(--m-ink)", borderRadius: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
+          {cs.stats.map((s) => (
+            <div key={s.label} style={{ padding: "28px 32px" }}>
+              <div className="m-display" style={{ fontSize: "clamp(40px, 5vw, 64px)", lineHeight: 1, color: "#FF8A66" }}>{s.value}</div>
+              <div style={{ marginTop: 8, fontSize: 14, color: "#CFCABC" }}>{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Body */}
-      <section className="px-5 py-12 md:px-8 md:py-16 lg:px-14 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-start">
-        <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
-          <div>
-            <span className="m-eyebrow">The problem</span>
-            <p className="text-[15px] lg:text-[17px]" style={{ marginTop: 16, color: "var(--m-ink-2)", lineHeight: 1.7 }}>{cs.problem}</p>
-          </div>
-          <div>
-            <span className="m-eyebrow">Our approach</span>
-            <p className="text-[15px] lg:text-[17px]" style={{ marginTop: 16, color: "var(--m-ink-2)", lineHeight: 1.7 }}>{cs.approach}</p>
-          </div>
-          <div>
-            <span className="m-eyebrow">The outcome</span>
-            <p className="text-[15px] lg:text-[17px]" style={{ marginTop: 16, color: "var(--m-ink-2)", lineHeight: 1.7 }}>{cs.outcome}</p>
-          </div>
-        </div>
-        <div style={{ paddingTop: 8 }}>
-          <div style={{ border: "1px solid var(--m-line)", padding: "32px", background: "var(--m-bg-raised)", position: "sticky", top: 32 }}>
-            <span className="m-eyebrow">Stack</span>
-            <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {cs.stack.map((t) => (
-                <span
-                  key={t}
-                  className="m-mono"
-                  style={{
-                    fontSize: 12, padding: "6px 12px",
-                    border: "1px solid var(--m-line)", color: "var(--m-ink-2)",
-                    letterSpacing: "0.04em",
-                  }}
-                >
-                  {t}
-                </span>
-              ))}
+      <section className="wrap grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16 items-start" style={{ paddingBottom: 96 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+          {([["The problem", cs.problem], ["Our approach", cs.approach], ["The outcome", cs.outcome]] as [string, string][]).map(([h, t]) => (
+            <div key={h}>
+              <h2 className="m-display" style={{ fontSize: 32 }}>{h}</h2>
+              <p className="copy" style={{ marginTop: 12, fontSize: 17, lineHeight: 1.7, maxWidth: "62ch" }}>{t}</p>
             </div>
-            <div style={{ marginTop: 32, paddingTop: 24, borderTop: "1px solid var(--m-line)" }}>
-              <span className="m-eyebrow">Want this for your business?</span>
-              <p style={{ marginTop: 12, fontSize: 14, color: "var(--m-ink-3)", lineHeight: 1.6 }}>
-                We take 4–5 new operating partners a year. Start with a conversation.
-              </p>
-              <Link href="/contact" className="m-btn m-btn-primary" style={{ marginTop: 16 }}>
-                Start a conversation
-              </Link>
-            </div>
-          </div>
+          ))}
         </div>
+        <aside className="m-card" style={{ position: "sticky", top: 96, background: "var(--m-bg-raised)" }}>
+          <h2 className="h-card">Stack</h2>
+          <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {cs.stack.map((t) => <span key={t} className="m-tag">{t}</span>)}
+          </div>
+          <p className="copy" style={{ marginTop: 28 }}>Want this for your business? We take 4–5 new operating partners a year.</p>
+          <Link href="/contact" className="m-btn m-btn-primary" style={{ marginTop: 16 }}>Start a conversation</Link>
+        </aside>
       </section>
 
       {/* Prev / Next */}
-      <section className="grid grid-cols-2" style={{ borderTop: "1px solid var(--m-line)" }}>
+      <section className="grid grid-cols-2 wrap" style={{ paddingBottom: 56 }}>
         {prev ? (
           <Link
             href={`/work/${prev.slug}`}
-            style={{ padding: "40px 56px", borderRight: "1px solid var(--m-line)", textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", gap: 8 }}
+            style={{ padding: "24px 0", textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", gap: 8 }}
           >
             <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", letterSpacing: "0.1em" }}>← PREV</span>
             <span className="m-display" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>{prev.client}</span>
@@ -173,7 +109,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         {next ? (
           <Link
             href={`/work/${next.slug}`}
-            style={{ padding: "40px 56px", textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-end", textAlign: "right" }}
+            style={{ padding: "24px 0", textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-end", textAlign: "right" }}
           >
             <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", letterSpacing: "0.1em" }}>NEXT →</span>
             <span className="m-display" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>{next.client}</span>

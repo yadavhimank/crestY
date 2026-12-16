@@ -1,50 +1,24 @@
 import type { Metadata } from "next";
-import {
-  Instrument_Serif,
-  Newsreader,
-  DM_Serif_Display,
-  Geist,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Mona_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
-import { TweaksProvider } from "@/components/tweaks/TweaksProvider";
-import { TweaksPanel } from "@/components/tweaks/TweaksPanel";
-import { CustomCursor } from "@/components/site/CustomCursor";
 
-const instrumentSerif = Instrument_Serif({
+const mona = Mona_Sans({
   subsets: ["latin"],
-  weight: "400",
+  variable: "--font-mona",
+  display: "swap",
+});
+
+const serif = Newsreader({
+  subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-serif",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const dmSerifDisplay = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-dm-serif",
-  display: "swap",
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -80,9 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-mettle-theme="light"
-      data-mettle-type="newsreader"
-      className={`${instrumentSerif.variable} ${newsreader.variable} ${dmSerifDisplay.variable} ${geist.variable} ${jetbrainsMono.variable}`}
+      className={`${mona.variable} ${plexMono.variable} ${serif.variable}`}
     >
       <body className="bg-m-bg text-m-ink font-sans">
         <script
@@ -116,11 +88,7 @@ export default function RootLayout({
             }),
           }}
         />
-        <TweaksProvider>
-          {children}
-          <TweaksPanel />
-          <CustomCursor />
-        </TweaksProvider>
+        {children}
       </body>
     </html>
   );

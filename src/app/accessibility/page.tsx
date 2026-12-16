@@ -125,8 +125,8 @@ export default function AccessibilityPage() {
             </p>
             <p>
               If you are not satisfied with our response, you may contact the{" "}
-              <a href="https://www.pdpc.gov.sg" style={{ color: "var(--m-accent)" }} target="_blank" rel="noopener noreferrer">
-                Personal Data Protection Commission (Singapore)
+              <a href="https://www.meity.gov.in" style={{ color: "var(--m-accent)" }} target="_blank" rel="noopener noreferrer">
+                Data Protection Board of India
               </a>{" "}
               or the relevant supervisory authority in your jurisdiction.
             </p>

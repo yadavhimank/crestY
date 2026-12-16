@@ -3,7 +3,8 @@ import { SiteFrame } from "@/components/site/SiteFrame";
 import { CTAStrip } from "@/components/site/CTAStrip";
 import { HeroBackdrop } from "@/components/site/HeroBackdrop";
 import { SectionHead } from "@/components/site/SectionHead";
-import { Icon } from "@/components/icons";
+import { Icon3D } from "@/components/site/Icon3D";
+import { PhaseScene } from "@/components/site/PhaseScene";
 import type { IconName } from "@/components/icons";
 import type React from "react";
 
@@ -51,125 +52,14 @@ const PHASES: { n: string; icon: IconName; t: string; d: string; out: string; du
   },
 ];
 
+const PHASE_META: Record<string, [string, string]> = {
+  "01": ["OBSERVE · STAKEHOLDER MAP", "12 interviews"],
+  "02": ["SIMPLIFY · LOAD-BEARING ONLY", "17 steps to 6"],
+  "03": ["BUILD · MODULE TIMELINE", "week 8 / 11"],
+  "04": ["DEPLOY · HANDOVER", "day 0 · live"],
+};
 function PhaseDiagram({ phase }: { phase: string }) {
-  if (phase === "01") {
-    return (
-      <div style={{ border: "1px solid var(--m-line)", background: "var(--m-bg)", padding: 24, aspectRatio: "5/4", position: "relative" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-          <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)" }}>OBSERVE · STAKEHOLDER MAP</span>
-          <span className="m-mono" style={{ fontSize: 10, color: "var(--m-accent)" }}>12 interviews</span>
-        </div>
-        <svg viewBox="0 0 480 360" style={{ width: "100%", height: "calc(100% - 24px)" }}>
-          <circle cx="240" cy="180" r="38" stroke="currentColor" strokeWidth="1" fill="var(--m-bg-raised)" />
-          <text x="240" y="184" fontFamily="var(--m-mono)" fontSize="10" textAnchor="middle" fill="currentColor">OPS</text>
-          {([
-            [80,  80,  "SALES"],
-            [400, 80,  "FINANCE"],
-            [60,  300, "FULFIL"],
-            [420, 300, "SUPPORT"],
-            [240, 40,  "FOUNDER"],
-            [240, 320, "CUSTOMER"],
-          ] as [number, number, string][]).map(([x, y, l], i) => (
-            <g key={i}>
-              <line x1="240" y1="180" x2={x} y2={y} stroke="currentColor" strokeWidth="0.75" opacity="0.4" strokeDasharray="3 4" />
-              <circle cx={x} cy={y} r="22" stroke="var(--m-accent)" strokeWidth="1.25" fill="var(--m-bg)" />
-              <text x={x} y={y + 3} fontFamily="var(--m-mono)" fontSize="9" textAnchor="middle" fill="currentColor" opacity="0.7">{l}</text>
-            </g>
-          ))}
-          {([
-            [160, 130, "CRM"], [330, 140, "SHEET"], [180, 240, "EMAIL"], [320, 250, "SLACK"],
-          ] as [number, number, string][]).map(([x, y, l], i) => (
-            <g key={i}>
-              <circle cx={x} cy={y} r="10" stroke="currentColor" strokeWidth="0.75" fill="var(--m-bg-sunken)" opacity="0.85" />
-              <text x={x} y={y + 3} fontFamily="var(--m-mono)" fontSize="7" textAnchor="middle" fill="currentColor" opacity="0.5">{l}</text>
-            </g>
-          ))}
-        </svg>
-      </div>
-    );
-  }
-  if (phase === "02") {
-    return (
-      <div style={{ border: "1px solid var(--m-line)", background: "var(--m-bg)", padding: 24, aspectRatio: "5/4", position: "relative" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-          <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)" }}>SIMPLIFY · LOAD-BEARING ONLY</span>
-          <span className="m-mono" style={{ fontSize: 10, color: "var(--m-accent)" }}>−12 steps</span>
-        </div>
-        <svg viewBox="0 0 480 360" style={{ width: "100%", height: "calc(100% - 24px)" }}>
-          <g stroke="currentColor" strokeWidth="0.75" fill="none" opacity="0.25">
-            <path d="M30 100 C 70 60, 160 150, 240 100 S 350 60, 460 120" />
-            <path d="M30 160 C 100 220, 180 130, 260 200 S 360 250, 460 180" />
-            <path d="M40 220 C 110 180, 200 240, 280 220 S 340 180, 460 240" />
-          </g>
-          <g stroke="var(--m-accent)" strokeWidth="1.5" fill="none">
-            <path d="M30 160 H 140 V 260 H 290 V 160 H 460" />
-          </g>
-          {([[30,160],[140,160],[140,260],[290,260],[290,160],[460,160]] as [number,number][]).map(([x,y],i)=>(
-            <rect key={i} x={x-5} y={y-5} width="10" height="10" stroke="var(--m-accent)" fill="var(--m-bg)" strokeWidth="1.5" />
-          ))}
-          <text x="30" y="60" fontFamily="var(--m-mono)" fontSize="9" fill="currentColor" opacity="0.4">17 steps · before</text>
-          <text x="30" y="320" fontFamily="var(--m-mono)" fontSize="9" fill="var(--m-accent)">5 steps · after</text>
-        </svg>
-      </div>
-    );
-  }
-  if (phase === "03") {
-    return (
-      <div style={{ border: "1px solid var(--m-line)", background: "var(--m-bg)", padding: 24, aspectRatio: "5/4", position: "relative" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-          <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)" }}>BUILD · MODULE TIMELINE</span>
-          <span className="m-mono" style={{ fontSize: 10, color: "var(--m-accent)" }}>week 8 / 11</span>
-        </div>
-        <svg viewBox="0 0 480 360" style={{ width: "100%", height: "calc(100% - 24px)" }}>
-          <line x1="40" y1="320" x2="460" y2="320" stroke="currentColor" strokeWidth="1" />
-          {Array.from({ length: 11 }).map((_, i) => (
-            <line key={i} x1={40 + i * 42} y1="316" x2={40 + i * 42} y2="324" stroke="currentColor" strokeWidth="0.5" opacity="0.5" />
-          ))}
-          <text x="40" y="345" fontFamily="var(--m-mono)" fontSize="9" fill="currentColor" opacity="0.5">w1</text>
-          <text x="460" y="345" fontFamily="var(--m-mono)" fontSize="9" fill="currentColor" opacity="0.5" textAnchor="end">w11</text>
-          {([
-            ["M1 · Schema",      40,  140, 100, 40, true],
-            ["M2 · Operator UI", 120, 200, 140, 80, true],
-            ["M3 · Roles",       190, 110, 100, 100, true],
-            ["M4 · Reports",     300, 170, 90,  140, false],
-            ["M5 · API",         360, 80,  60,  180, false],
-          ] as [string, number, number, number, number, boolean][]).map(([label, x, w, h, y, done], i) => (
-            <g key={i}>
-              <rect x={x} y={y} width={w} height={h}
-                stroke={done ? "var(--m-accent)" : "currentColor"}
-                strokeWidth={done ? 1.5 : 1}
-                fill={done ? "color-mix(in oklab, var(--m-accent), transparent 80%)" : "var(--m-bg-raised)"}
-                opacity={done ? 1 : 0.6}
-              />
-              <text x={x + 8} y={y + 18} fontFamily="var(--m-mono)" fontSize="9" fill="currentColor" opacity={done ? 0.9 : 0.5}>{label}</text>
-            </g>
-          ))}
-        </svg>
-      </div>
-    );
-  }
-  return (
-    <div style={{ border: "1px solid var(--m-line)", background: "var(--m-bg)", padding: 24, aspectRatio: "5/4", position: "relative" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-        <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)" }}>DEPLOY · HANDOVER</span>
-        <span className="m-mono" style={{ fontSize: 10, color: "var(--m-accent)" }}>day 0 · live</span>
-      </div>
-      <svg viewBox="0 0 480 360" style={{ width: "100%", height: "calc(100% - 24px)" }}>
-        <text x="30" y="40" fontFamily="var(--m-mono)" fontSize="10" fill="currentColor" opacity="0.5">METTLE</text>
-        <text x="330" y="40" fontFamily="var(--m-mono)" fontSize="10" fill="var(--m-accent)">CLIENT TEAM</text>
-        {([[60,100],[110,140],[80,200],[130,240]] as [number,number][]).map(([x,y],i)=>(
-          <circle key={i} cx={x} cy={y} r="10" stroke="currentColor" strokeWidth="1" fill="var(--m-bg-raised)" opacity={0.7 - i * 0.12} />
-        ))}
-        <line x1="160" y1="180" x2="320" y2="180" stroke="var(--m-accent)" strokeWidth="1.25" strokeDasharray="6 8" />
-        <polyline points="305,170 320,180 305,190" stroke="var(--m-accent)" strokeWidth="1.25" fill="none" />
-        {([[360,100],[410,140],[380,200],[430,240]] as [number,number][]).map(([x,y],i)=>(
-          <circle key={i} cx={x} cy={y} r="10" stroke="var(--m-accent)" strokeWidth={1 + i * 0.25} fill="var(--m-bg-raised)" />
-        ))}
-        <rect x="220" y="160" width="40" height="40" stroke="currentColor" strokeWidth="1.5" fill="var(--m-bg-raised)" />
-        <text x="240" y="184" fontFamily="var(--m-mono)" fontSize="9" textAnchor="middle" fill="currentColor">SYSTEM</text>
-      </svg>
-    </div>
-  );
+  return <PhaseScene phase={phase} title={PHASE_META[phase][0]} note={PHASE_META[phase][1]} />;
 }
 
 function EthosColumn({ label, rows, positive }: { label: string; rows: [IconName, string][]; positive?: boolean }) {
@@ -182,9 +72,7 @@ function EthosColumn({ label, rows, positive }: { label: string; rows: [IconName
       <ul style={{ listStyle: "none", padding: 0, margin: 0, marginTop: 24, display: "flex", flexDirection: "column", gap: 16 }}>
         {rows.map(([ic, t], i) => (
           <li key={t} style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 18, letterSpacing: "-0.01em", paddingBottom: 14, borderBottom: i < rows.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none" }}>
-            <span style={{ color: positive ? "var(--m-accent)" : "rgba(255,255,255,0.4)" }}>
-              <Icon name={ic} size={20} />
-            </span>
+            <Icon3D name={ic} size={13} dark={positive} />
             <span className="m-display" style={{ fontSize: 22 }}>{t}</span>
           </li>
         ))}
@@ -261,7 +149,7 @@ export default function HowWeWorkPage() {
                 )}
                 <div className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", letterSpacing: "0.1em" }}>PHASE {p.n}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
-                  <Icon name={p.icon} size={26} />
+                  <Icon3D name={p.icon} size={16} accent />
                   <h3 className="m-display text-xl md:text-2xl lg:text-3xl" style={{ letterSpacing: "-0.02em" }}>{p.t}</h3>
                 </div>
                 <p style={{ marginTop: 12, fontSize: 14, color: "var(--m-ink-2)", lineHeight: 1.55 }}>{p.d}</p>
@@ -289,7 +177,7 @@ export default function HowWeWorkPage() {
                 <span className="m-mono" style={{ fontSize: 12, color: "var(--m-ink-3)" }}>{p.duration}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 22 }}>
-                <Icon name={p.icon} size={42} />
+                <Icon3D name={p.icon} size={26} accent />
                 <h2 className="m-display text-[36px] sm:text-[52px] md:text-[64px] lg:text-[80px]" style={{ letterSpacing: "-0.04em", lineHeight: 0.9 }}>{p.t}</h2>
               </div>
               <p className="text-[15px] lg:text-[18px]" style={{ color: "var(--m-ink-2)", lineHeight: 1.6, maxWidth: 480, marginBottom: 28 }}>{p.body}</p>
@@ -327,7 +215,7 @@ export default function HowWeWorkPage() {
           {ARTEFACTS.map(([ic, t, d]) => (
             <article key={t} style={{ background: "var(--m-bg-raised)", border: "1px solid var(--m-line)", padding: 28, display: "flex", flexDirection: "column", gap: 14, minHeight: 200 }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <Icon name={ic} size={28} />
+                <Icon3D name={ic} size={18} />
                 <span className="m-mono" style={{ fontSize: 10, color: "var(--m-ink-4)" }}>ARTEFACT</span>
               </div>
               <h4 className="m-display" style={{ fontSize: 26, letterSpacing: "-0.02em" }}>{t}</h4>
@@ -362,7 +250,7 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* Ethos */}
-      <section className="py-16 md:py-20 lg:py-24" style={{ "--m-ink": "#0B0D10", "--m-bg": "#FBFAF7", background: "var(--m-ink)", color: "var(--m-bg)", borderTop: "1px solid var(--m-line-strong)" } as React.CSSProperties}>
+      <section className="py-16 md:py-20 lg:py-24" style={{ "--m-ink": "#111111", "--m-bg": "#F4F1EA", background: "var(--m-ink)", color: "var(--m-bg)", borderTop: "1px solid var(--m-line-strong)" } as React.CSSProperties}>
         <SectionHead
           dark
           kicker="Ethos · Two columns"

@@ -32,7 +32,7 @@ export default function PrivacyPage() {
         </p>
         <p style={{ marginTop: 16, fontSize: 16, color: "var(--m-ink-2)", lineHeight: 1.7 }}>
           Mettle Studio Pte. Ltd. (&ldquo;Mettle&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is the data controller
-          for the personal information described in this policy. We are incorporated in Singapore (UEN: [PENDING]).
+          for the personal information described in this policy. We are incorporated in India (CIN: [PENDING]).
         </p>
 
         <Section title="What we collect">
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
         <Section title="Contact">
           <p>
             Mettle Studio Pte. Ltd.<br />
-            [Address, Singapore — PENDING]<br />
+            [Address, Gurugram, India — PENDING]<br />
             <a href="mailto:privacy@mettle.co" style={{ color: "var(--m-accent)" }}>privacy@mettle.co</a>
           </p>
         </Section>

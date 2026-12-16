@@ -17,36 +17,31 @@ const QS: [string, string][] = [
 export function ServicesFAQ() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="py-16 md:py-20 lg:py-24" style={{ borderTop: "1px solid var(--m-line)" }}>
+    <section className="sec">
       <SectionHead
-        kicker="FAQ · Common questions"
-        title={<>The questions we hear <em style={{ fontStyle: "italic" }}>most.</em></>}
-        lead="If yours isn't here, send it over — short questions get short answers."
-        action={<Link href="/contact" className="m-btn m-btn-bare">Ask a question <Icon name="arrowRight" size={13} /></Link>}
+        title={<>The questions we hear <em>most.</em></>}
+        lead="If yours isn't here, send it over. Short questions get short answers."
+        action={<Link href="/contact" className="link-arrow">Ask a question <Icon name="arrowRight" size={14} /></Link>}
       />
-      <div className="mx-5 md:mx-8 lg:mx-14" style={{ borderTop: "1px solid var(--m-line-strong)" }}>
+      <div className="wrap" style={{ maxWidth: 1000, marginInline: "auto" }}>
         {QS.map(([q, a], i) => (
-          <div key={i} style={{ borderBottom: "1px solid var(--m-line)" }}>
-            <button
-              onClick={() => setOpen(open === i ? -1 : i)}
-              style={{
-                width: "100%", padding: "24px 0",
-                display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24,
-                background: "transparent", border: 0, cursor: "pointer",
-                textAlign: "left",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-                <span className="m-mono" style={{ fontSize: 11, color: "var(--m-ink-4)", letterSpacing: "0.06em" }}>{String(i + 1).padStart(2, "0")}</span>
-                <span className="m-display" style={{ fontSize: 24, letterSpacing: "-0.015em", color: "var(--m-ink)" }}>{q}</span>
-              </div>
-              <span style={{ color: "var(--m-ink-3)", transition: "transform 240ms var(--ease-out-fine)", transform: open === i ? "rotate(45deg)" : "rotate(0)" }}>
-                <Icon name="plus" size={20} />
-              </span>
-            </button>
+          <div key={i} style={{ borderBottom: "1px solid var(--m-line)", borderTop: i === 0 ? "1px solid var(--m-line)" : undefined }}>
+            <h3 style={{ margin: 0 }}>
+              <button
+                onClick={() => setOpen(open === i ? -1 : i)}
+                aria-expanded={open === i}
+                aria-controls={`faq-${i}`}
+                style={{ width: "100%", minHeight: 44, padding: "22px 0", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, background: "transparent", border: 0, textAlign: "left", color: "var(--m-ink)" }}
+              >
+                <span className="m-display" style={{ fontSize: "clamp(18px, 2vw, 24px)", fontWeight: 550, letterSpacing: "-0.01em" }}>{q}</span>
+                <span style={{ color: "var(--m-ink-3)", flexShrink: 0, transition: "transform 250ms var(--ease-out-fine)", transform: open === i ? "rotate(45deg)" : "none" }}>
+                  <Icon name="plus" size={20} />
+                </span>
+              </button>
+            </h3>
             {open === i && (
-              <div style={{ paddingLeft: 56, paddingRight: 24, paddingBottom: 24, maxWidth: 760 }}>
-                <p style={{ fontSize: 15, color: "var(--m-ink-2)", lineHeight: 1.65 }}>{a}</p>
+              <div id={`faq-${i}`} style={{ paddingBottom: 24, maxWidth: 720 }}>
+                <p className="copy">{a}</p>
               </div>
             )}
           </div>

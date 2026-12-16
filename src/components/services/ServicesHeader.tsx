@@ -1,32 +1,29 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { HeroBackdrop } from "@/components/site/HeroBackdrop";
+import { Spatial } from "@/components/site/Spatial";
 
 export function ServicesHeader() {
   return (
-    <section className="px-5 py-12 md:px-8 md:py-16 lg:px-14 lg:py-20" style={{ position: "relative" }}>
-      <HeroBackdrop />
-      <div className="relative grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-16 items-end">
-        <div>
-          <span className="m-eyebrow">Services · Three disciplines</span>
-          <h1 className="m-display text-[44px] sm:text-[64px] md:text-[88px] lg:text-[108px] xl:text-[124px]" style={{ letterSpacing: "-0.045em", lineHeight: 0.9, marginTop: 22 }}>
-            We don&apos;t sell<br />
-            features. We solve<br />
-            <em style={{ fontStyle: "italic", color: "var(--m-accent)" }}>operational</em><br />
-            problems.
+    <Spatial>
+      <section style={{ position: "relative", marginTop: -76 }}>
+        <HeroBackdrop />
+        <div className="wrap relative grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-8 md:gap-16 items-end pb-12 md:pb-20" style={{ paddingTop: 140 }}>
+          <h1 className="m-display hero-title text-[42px] sm:text-[60px] md:text-[72px] lg:text-[88px]" style={{ lineHeight: 0.96 }}>
+            We don&apos;t sell features. We solve <em>operational</em> problems.
           </h1>
-        </div>
-        <div style={{ paddingBottom: 16 }}>
-          <p className="text-[15px] lg:text-[18px]" style={{ color: "var(--m-ink-2)", lineHeight: 1.6, maxWidth: 460, marginBottom: 24 }}>
-            Each engagement begins with understanding. We diagnose the operating problem,
-            then deploy the smallest combination of design, software and automation that fixes it for good.
-          </p>
-          <div style={{ display: "flex", gap: 12 }}>
-            <Link href="/contact" className="m-btn m-btn-primary">Brief us <Icon name="arrowUpRight" size={14} /></Link>
-            <Link href="/how-we-work" className="m-btn m-btn-ghost">The method</Link>
+          <div>
+            <p className="lead" style={{ marginBottom: 24 }}>
+              Each engagement begins with understanding. We diagnose the operating problem,
+              then deploy the smallest combination of design, software and automation that fixes it for good.
+            </p>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <Link href="/contact" className="m-btn m-btn-primary">Brief us <Icon name="arrowUpRight" size={14} /></Link>
+              <Link href="/how-we-work" className="m-btn m-btn-ghost">The method</Link>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </Spatial>
   );
 }

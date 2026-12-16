@@ -3,14 +3,16 @@ import Link from "next/link";
 import { SiteFrame } from "@/components/site/SiteFrame";
 import { CTAStrip } from "@/components/site/CTAStrip";
 import { HeroBackdrop } from "@/components/site/HeroBackdrop";
+import { SkylineScene } from "@/components/site/StudioScenes";
 import { SectionHead } from "@/components/site/SectionHead";
 import { Icon } from "@/components/icons";
+import { Icon3D } from "@/components/site/Icon3D";
 import type { IconName } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "A small studio of operators, engineers and strategists. Founded Gurugram 2023. Four industries, six live systems, one method. We take 4–5 new partners per year.",
+    "A small studio of operators, engineers and strategists. Founded Gurugram 2023. Ten live systems, one method. We take 4–5 new partners per year.",
   openGraph: {
     title: "About · Mettle",
     description:
@@ -111,7 +113,7 @@ export default function AboutPage() {
         <div style={{ position: "relative" }}>
           <span className="m-eyebrow">About · The studio</span>
           <h1
-            className="m-display text-[44px] sm:text-[64px] md:text-[88px] lg:text-[108px] xl:text-[124px]"
+            className="m-display text-[44px] sm:text-[60px] md:text-[76px] xl:text-[92px]"
             style={{
               letterSpacing: "-0.045em",
               lineHeight: 0.9,
@@ -132,12 +134,14 @@ export default function AboutPage() {
         <div
           style={{
             position: "relative",
-            paddingTop: 80,
             display: "flex",
             flexDirection: "column",
             gap: 22,
           }}
         >
+          <div style={{ position: "relative", height: "clamp(210px, 28vw, 340px)", border: "1px solid var(--m-line)", borderRadius: 18, background: "var(--m-bg-raised)", overflow: "hidden" }}>
+            <SkylineScene />
+          </div>
           <p
             className="text-[15px] lg:text-[20px]"
             style={{ color: "var(--m-ink)", lineHeight: 1.55, maxWidth: 460 }}
@@ -182,9 +186,8 @@ export default function AboutPage() {
         {(
           [
             ["2023", "Founded · Gurugram", "clock"],
-            ["4", "Industries shipped", "grid"],
-            ["6", "Live operating systems", "database"],
-            ["3", "Continents · 7 TZs", "globe"],
+            ["6", "Industries shipped", "grid"],
+            ["10", "Live operating systems", "database"],
             ["4+3", "Operators + advisors", "team"],
           ] as [string, string, IconName][]
         ).map(([n, l, ic]) => (
@@ -192,9 +195,7 @@ export default function AboutPage() {
             key={l}
             style={{ display: "flex", flexDirection: "column", gap: 8 }}
           >
-            <div style={{ color: "var(--m-ink-4)" }}>
-              <Icon name={ic} size={18} />
-            </div>
+            <Icon3D name={ic} size={12} />
             <div
               className="m-display text-[32px] md:text-[44px] lg:text-[52px]"
               style={{ letterSpacing: "-0.03em", lineHeight: 1 }}
@@ -244,7 +245,7 @@ export default function AboutPage() {
             >
               Three of us came from product, engineering and operations roles
               where the strategy decks were beautiful and the systems were
-              broken. We kept watching teams hire a McKinsey for the diagnosis
+              broken. We kept watching teams hire a big-name consultancy for the diagnosis
               and a separate dev shop to build &mdash; and we kept watching them
               not talk to each other.
             </p>
@@ -252,7 +253,7 @@ export default function AboutPage() {
               style={{ fontSize: 15, color: "var(--m-ink-2)", lineHeight: 1.7 }}
             >
               Mettle was built to do both jobs, in the same room, by the same
-              people. Three years and six live systems later, that&apos;s still
+              people. Three years and ten live systems later, that&apos;s still
               the operating premise. We don&apos;t do strategy without code, and
               we don&apos;t write code without strategy.
             </p>
@@ -286,7 +287,7 @@ export default function AboutPage() {
                   ["Q1 '24", "team", "Studio of four"],
                   ["Q3 '24", "grid", "Three industries"],
                   ["Q2 '25", "orbit", "Voice automation"],
-                  ["Q1 '26", "globe", "Six live systems"],
+                  ["Q1 '26", "globe", "Ten live systems"],
                 ] as [string, IconName, string][]
               ).map(([d, ic, t], i) => (
                 <div key={t} style={{ position: "relative", paddingTop: 36 }}>
@@ -379,7 +380,7 @@ export default function AboutPage() {
             >
               <div
                 style={{
-                  aspectRatio: "4 / 5",
+                  aspectRatio: "16 / 9",
                   background: "var(--m-bg-sunken)",
                   position: "relative",
                   overflow: "hidden",
@@ -391,12 +392,12 @@ export default function AboutPage() {
                     position: "absolute",
                     inset: 0,
                     backgroundImage:
-                      "repeating-linear-gradient(135deg, transparent 0, transparent 6px, var(--m-line) 6px, var(--m-line) 7px)",
+                      "none",
                     opacity: 0.5,
                   }}
                 />
                 <div
-                  className="m-display text-[48px] lg:text-[96px]"
+                  className="m-display text-[40px] lg:text-[56px]"
                   style={{
                     position: "absolute",
                     inset: 0,
@@ -443,7 +444,6 @@ export default function AboutPage() {
                     color: "var(--m-ink-4)",
                   }}
                 >
-                  portrait · b&amp;w
                 </div>
               </div>
               <div>
@@ -533,7 +533,7 @@ export default function AboutPage() {
                 >
                   0{i + 1}
                 </span>
-                <Icon name={ic} size={32} />
+                <Icon3D name={ic} size={20} accent />
               </div>
               <div>
                 <h3
@@ -593,9 +593,7 @@ export default function AboutPage() {
                 background: "var(--m-bg-raised)",
               }}
             >
-              <span style={{ color: "var(--m-ink-3)" }}>
-                <Icon name={ic} size={22} />
-              </span>
+              <Icon3D name={ic} size={15} />
               <span
                 className="m-display"
                 style={{ fontSize: 22, letterSpacing: "-0.015em" }}
@@ -627,7 +625,7 @@ export default function AboutPage() {
             </button>
           }
         />
-        <div className="mx-5 md:mx-8 lg:mx-14 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="mx-5 md:mx-8 lg:mx-14 grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-4">
           {ROLES.map((r) => (
             <article
               key={r.t}
@@ -638,6 +636,7 @@ export default function AboutPage() {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
+                flexWrap: "wrap",
                 gap: 24,
               }}
             >
@@ -653,7 +652,7 @@ export default function AboutPage() {
                     color: "var(--m-ink-3)",
                   }}
                 >
-                  <Icon name={r.ic} size={22} />
+                  <Icon3D name={r.ic} size={14} />
                 </span>
                 <div>
                   <h3

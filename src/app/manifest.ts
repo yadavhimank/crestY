@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "We diagnose operating problems and build the systems that fix them.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0B0D10",
-    theme_color: "#0B0D10",
+    background_color: "#111111",
+    theme_color: "#111111",
     icons: [
       { src: "/icon", sizes: "32x32",  type: "image/png" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },

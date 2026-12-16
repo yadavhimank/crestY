@@ -78,8 +78,8 @@ export default function TermsPage() {
 
         <Section title="Governing law">
           <p>
-            These terms are governed by the laws of Singapore. Any dispute shall be subject to the
-            exclusive jurisdiction of the Singapore courts, unless both parties agree to alternative
+            These terms are governed by the laws of India. Any dispute shall be subject to the
+            exclusive jurisdiction of the courts at Gurugram, Haryana, unless both parties agree to alternative
             dispute resolution.
           </p>
         </Section>

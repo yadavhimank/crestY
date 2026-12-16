@@ -58,7 +58,7 @@ export default function ServicesPage() {
       <ServicesFAQ />
       <CTAStrip
         eyebrow="Engagement"
-        heading={<>Not sure which discipline you need? <em style={{ fontStyle: "italic", color: "var(--m-accent)" }}>We&rsquo;ll tell you.</em></>}
+        heading={<>Not sure which discipline you need? <em>We&rsquo;ll tell you.</em></>}
         body="Send a short note. We diagnose first, propose second. Most engagements start with a fixed-fee written diagnostic."
       />
     </SiteFrame>

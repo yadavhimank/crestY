@@ -11,7 +11,7 @@ export default function OGImage() {
         style={{
           width: 1200,
           height: 630,
-          background: "#0B0D10",
+          background: "#111111",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -50,12 +50,12 @@ export default function OGImage() {
           ))}
           <path
             d="M80 315 H 300 V 200 H 520 V 430 H 740 V 260 H 1120"
-            stroke="#2A6FDB"
+            stroke="#C73A0A"
             strokeWidth="2"
             fill="none"
           />
           {[[80,315],[300,315],[300,200],[520,200],[520,430],[740,430],[740,260],[1120,260]].map(([x,y], i) => (
-            <rect key={i} x={x-5} y={y-5} width="10" height="10" stroke="#2A6FDB" fill="#0B0D10" strokeWidth="2" />
+            <rect key={i} x={x-5} y={y-5} width="10" height="10" stroke="#C73A0A" fill="#111111" strokeWidth="2" />
           ))}
         </svg>
 
@@ -63,8 +63,8 @@ export default function OGImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
             <rect x="2" y="2" width="32" height="32" stroke="#F5F0E8" strokeWidth="2" />
-            <line x1="2" y1="18" x2="34" y2="18" stroke="#2A6FDB" strokeWidth="2" />
-            <rect x="12" y="12" width="12" height="12" fill="#2A6FDB" />
+            <line x1="2" y1="18" x2="34" y2="18" stroke="#C73A0A" strokeWidth="2" />
+            <rect x="12" y="12" width="12" height="12" fill="#C73A0A" />
           </svg>
           <span
             style={{
@@ -99,7 +99,7 @@ export default function OGImage() {
               fontFamily: "serif",
               fontSize: 88,
               fontWeight: 400,
-              color: "#2A6FDB",
+              color: "#C73A0A",
               lineHeight: 0.92,
               letterSpacing: "-0.04em",
               fontStyle: "italic",
